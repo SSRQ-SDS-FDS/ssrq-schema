@@ -206,6 +206,16 @@ def test_constraint_sch_att_dimensions_2(
             True,
         ),
         (
+            "valid-quantity-zero-volume",
+            "<measure type='volume' unit='Vierling' quantity='0'>– flg</measure>",
+            True,
+        ),
+        (
+            "valid-quantity-zero-volume-as-float",
+            "<measure type='volume' unit='Vierling' quantity='0.0'>– flg</measure>",
+            True,
+        ),
+        (
             "invalid-quantity-zero-length",
             "<measure type='length' unit='cm' quantity='0'>0 cm</measure>",
             False,

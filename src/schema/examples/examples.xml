@@ -1774,6 +1774,24 @@ schematypens="http://purl.oclc.org/dsdl/nvdl/ns/structure/1.0"?>
             </p>
             <xi:include href="measureGrp.xml" xpointer="ex-measureGrp-currencies"/>
         </exemplum>
+        <exemplum xml:id="ex-measureGrp-zero-volume-de" xml:lang="de">
+            <desc>
+                Beispiel einer Massgruppe mit einem Hohlmass mit dem Wert null
+            </desc>
+            <xi:include href="measureGrp.xml" xpointer="ex-measureGrp-zero-volume"/>
+        </exemplum>
+        <exemplum xml:id="ex-measureGrp-zero-volume-en" xml:lang="en">
+            <desc>
+                Example of a measure group with a zero volume measure
+            </desc>
+            <xi:include href="measureGrp.xml" xpointer="ex-measureGrp-zero-volume"/>
+        </exemplum>
+        <exemplum xml:id="ex-measureGrp-zero-volume-fr" xml:lang="fr">
+            <desc>
+                Exemple d’un groupe de mesures avec une mesure de capacité égale à zéro
+            </desc>
+            <xi:include href="measureGrp.xml" xpointer="ex-measureGrp-zero-volume"/>
+        </exemplum>
         <exemplum xml:id="ex-measureGrp-wheat-de" xml:lang="de">
             <p>
                 Beispiel für verschiedene Mengenangaben von Getreide

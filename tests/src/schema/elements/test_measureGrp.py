@@ -9,6 +9,17 @@ from ..conftest import RNG_test_function, SimpleTEIWriter, add_tei_namespace
     "name, markup, result",
     [
         (
+            "valid-measureGrp-with-zero-volume",
+            """
+            <measureGrp>
+                <measure type='volume' unit='Malter' quantity='124' commodity='grain'>124 mltr</measure>,
+                <measure type='volume' unit='Vierling' quantity='0' commodity='grain'>– <choice><abbr>flg</abbr><expan>Vierling</expan></choice></measure>,
+                <measure type='volume' unit='Immi' quantity='1' commodity='grain'>1 immi</measure>
+            </measureGrp>
+            """,
+            True,
+        ),
+        (
             "valid-measureGrp",
             """
             <measureGrp>
@@ -96,6 +107,17 @@ def test_measure_grp(
 @pytest.mark.parametrize(
     "name, markup, result",
     [
+        (
+            "valid-measureGrp-with-zero-volume",
+            """
+            <measureGrp>
+                <measure type='volume' unit='Malter' quantity='124' commodity='grain'>124 mltr</measure>,
+                <measure type='volume' unit='Vierling' quantity='0' commodity='grain'>– <choice><abbr>flg</abbr><expan>Vierling</expan></choice></measure>,
+                <measure type='volume' unit='Immi' quantity='1' commodity='grain'>1 immi</measure>
+            </measureGrp>
+            """,
+            True,
+        ),
         (
             "invalid-measureGrp-with-cells-but-without-measure",
             """

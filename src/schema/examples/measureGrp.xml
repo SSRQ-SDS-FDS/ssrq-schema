@@ -21,4 +21,11 @@
             type="volume" unit="Viertel">ain viertail waissen</measure>
         </measureGrp>
     </egXML>
+    <egXML xml:id="ex-measureGrp-zero-volume" xmlns="http://www.tei-c.org/ns/Examples">
+        <measureGrp>
+            <measure commodity="grain" quantity="124" type="volume" unit="Malter">124 mltr</measure>, <measure commodity="grain" quantity="0" type="volume"
+            unit="Vierling">– <choice><abbr>flg</abbr><expan>Vierling</expan></choice></measure>, <measure commodity="grain" quantity="1" type="volume"
+            unit="Immi">1 immi</measure>
+        </measureGrp>
+    </egXML>
 </div>

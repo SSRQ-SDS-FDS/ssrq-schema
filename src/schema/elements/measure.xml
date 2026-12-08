@@ -162,26 +162,34 @@ xmlns:sch="http://purl.oclc.org/dsdl/schematron" xmlns:xi="http://www.w3.org/200
     <xi:include href="examples.xml" xpointer="ex-measureGrp-wheat-de"/>
     <xi:include href="examples.xml" xpointer="ex-measureGrp-wheat-en"/>
     <xi:include href="examples.xml" xpointer="ex-measureGrp-wheat-fr"/>
+    <xi:include href="examples.xml" xpointer="ex-measureGrp-zero-volume-de"/>
+    <xi:include href="examples.xml" xpointer="ex-measureGrp-zero-volume-en"/>
+    <xi:include href="examples.xml" xpointer="ex-measureGrp-zero-volume-fr"/>
     <remarks versionDate="2025-07-23" xml:lang="de">
         <p>
             Kann an einer Stelle keine genaue Mengenangabe gemacht werden, wird hierfür im Attribut
             <att>quantity</att> der Wert <val>unknown</val> verwendet. Stehen mehrere
             zusammengehörige Massangaben nebeneinander, werden diese mit <gi>measureGrp</gi> zu
-            einer Gruppe zusammengefasst.
+            einer Gruppe zusammengefasst. Für Währungen (<val>currency</val>) und Hohlmasse
+            (<val>volume</val>) ist für <att>quantity</att> auch der Wert <val>0</val> zulässig.
         </p>
     </remarks>
     <remarks versionDate="2025-07-23" xml:lang="en">
         <p>
             If an exact quantity cannot be given at one point, then the value <val>unknown</val> is
             used in <att>quantity</att>. If there are several related quantities next to each
-            other, they are combined into a group with <gi>measureGrp</gi>.
+            other, they are combined into a group with <gi>measureGrp</gi>. For currencies
+            (<val>currency</val>) and volume measures (<val>volume</val>), <att>quantity</att> may
+            also be <val>0</val>.
         </p>
     </remarks>
     <remarks versionDate="2025-07-23" xml:lang="fr">
         <p>
             Si la quantité exacte ne peut pas être renseignée, la valeur <val>unknown</val> est
             utilisée avec l’attribut <att>quantity</att>. Si plusieurs indications de mesure se
-            suivent côte à côte, elles sont réunies en un groupe avec <gi>measureGrp</gi>.
+            suivent côte à côte, elles sont réunies en un groupe avec <gi>measureGrp</gi>. Pour les
+            monnaies (<val>currency</val>) et les mesures de capacité (<val>volume</val>), la
+            valeur <val>0</val> est également admise pour <att>quantity</att>.
         </p>
     </remarks>
 </elementSpec>

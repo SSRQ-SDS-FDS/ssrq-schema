@@ -82,9 +82,9 @@ type="application/xml" schematypens="http://purl.oclc.org/dsdl/nvdl/ns/structure
                 <sch:pattern>
                     <!--Testing for integer (0) and float (0.0) values-->
                     <sch:rule context="tei:*[number(@quantity)=0 or number(@quantity)=0.0]">
-                        <sch:report test="not(@type=&apos;currency&apos;)" xml:lang="en"> @quantity
-                        may only be zero, if it occurs in combination with
-                        @type=&quot;currency&quot;. </sch:report>
+                        <sch:report test="not(@type=(&apos;currency&apos;, &apos;volume&apos;))"
+                        xml:lang="en"> @quantity may only be zero, if it occurs in combination with
+                        @type=&quot;currency&quot; or @type=&quot;volume&quot;. </sch:report>
                     </sch:rule>
                 </sch:pattern>
             </constraint>
