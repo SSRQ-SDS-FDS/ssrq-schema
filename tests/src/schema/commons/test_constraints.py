@@ -6,6 +6,57 @@ from ..conftest import SimpleTEIWriter, add_tei_namespace
 
 
 @pytest.mark.parametrize(
+    "constraints_fixture", ["main_constraints", "intro_constraints", "lit_constraints"]
+)
+@pytest.mark.parametrize("element", ["persName", "placeName", "orgName", "term"])
+@pytest.mark.parametrize(
+    "content, valid",
+    [
+        ("Foo Bar", True),
+        ("<hi>Foo</hi> Bar", True),
+        ("\n   <choice><abbr>Jo</abbr><expan>Johannes</expan></choice> Linck", True),
+        (
+            "\n   <choice>\n      <abbr>Albr</abbr>\n      <expan>Albrecht</expan>\n   </choice>\n",
+            True,
+        ),
+        ("<hi>Foo</hi>\n   ", True),
+        (
+            "<choice> <sic>Sirilli</sic> <corr>\n"
+            "  <app><lem>Cirilli</lem><rdg>Cyrilli</rdg></app>\n"
+            "</corr> </choice>",
+            True,
+        ),
+        ("<choice> <sic> Sirilli</sic><corr>Cirilli</corr> </choice>", False),
+        ("<choice> <sic>Sirilli</sic><corr>Cirilli</corr> </choice> ", False),
+        ("<app> <lem>Cirilli</lem> <rdg>Cyrilli</rdg> </app>", True),
+        ("<app> <lem>Cirilli</lem> <rdg>Cyrilli </rdg> </app>", False),
+        (" <hi>Foo</hi>", False),
+        ("<hi>Foo</hi> ", False),
+        (" Foo", False),
+        ("Foo ", False),
+        ("&#9;Foo", False),
+        ("Foo&#10;", False),
+        ("<hi> Foo</hi>", False),
+        ("<hi>Foo </hi>", False),
+    ],
+)
+def test_entity_boundary_whitespace(
+    request: pytest.FixtureRequest,
+    writer: SimpleTEIWriter,
+    constraints_fixture: str,
+    element: str,
+    content: str,
+    valid: bool,
+):
+    constraints = request.getfixturevalue(constraints_fixture)
+    attribute = " type='unknown'" if element == "term" else ""
+    markup = f"<p><{element}{attribute}>{content}</{element}>vgl. (†1712)</p>"
+    writer.write("entity", add_tei_namespace(markup))
+    reports = apply_schematron_validation(input=writer.list(), isosch=constraints)
+    assert reports[0].report.is_valid() is valid
+
+
+@pytest.mark.parametrize(
     "name, markup, result",
     [
         (
