@@ -162,6 +162,22 @@ type="application/xml" schematypens="http://purl.oclc.org/dsdl/nvdl/ns/structure
                 </sch:pattern>
             </constraint>
         </constraintSpec>
+        <constraintSpec ident="sch-trim-entities" scheme="schematron" xml:lang="en">
+            <desc versionDate="2026-12-08" xml:lang="en">constraint to prevent whitespace at the
+            boundaries of entity markup</desc>
+            <constraint>
+                <sch:pattern>
+                    <sch:rule context="tei:orgName | tei:persName | tei:placeName | tei:term">
+                        <sch:let name="content" value="descendant::text()[matches(.,
+                        &apos;\S&apos;)]                         | text()[not(matches(.,
+                        &apos;[\r\n]&apos;))]"/>
+                        <sch:assert test="not(matches($content[1], &apos;^\s&apos;) or
+                        matches($content[last()], &apos;\s$&apos;))"> The element <sch:name/> must
+                        not start or end with whitespace. </sch:assert>
+                    </sch:rule>
+                </sch:pattern>
+            </constraint>
+        </constraintSpec>
         <constraintSpec ident="sch-trim-attributes" scheme="schematron" xml:lang="en">
             <desc versionDate="2025-01-28" xml:lang="en">constraint to trim any attribute
             value</desc>
