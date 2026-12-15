@@ -17,6 +17,26 @@ from ..conftest import RNG_test_function
             True,
         ),
         (
+            "valid-lem-with-paragraph",
+            "<lem><p>foo <del>bar</del></p></lem>",
+            True,
+        ),
+        (
+            "valid-lem-with-multiple-paragraphs",
+            "<lem><p>foo</p><p>bar</p></lem>",
+            True,
+        ),
+        (
+            "invalid-lem-with-paragraph-and-mixed-content",
+            "<lem><p>foo</p> bar</lem>",
+            False,
+        ),
+        (
+            "invalid-lem-with-paragraph-and-seg",
+            "<lem><p>foo</p><seg>bar</seg></lem>",
+            False,
+        ),
+        (
             "valid-lem-with-seg",
             "<lem><seg>foo</seg><seg>bar</seg></lem>",
             True,
