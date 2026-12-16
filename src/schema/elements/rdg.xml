@@ -17,9 +17,14 @@ xmlns:rng="http://relaxng.org/ns/structure/1.0" xmlns:xi="http://www.w3.org/2001
         <memberOf key="att.witnessed"/>
     </classes>
     <content>
-        <rng:oneOrMore>
-            <rng:ref name="ssrq.content.default"/>
-        </rng:oneOrMore>
+        <rng:choice>
+            <rng:oneOrMore>
+                <rng:ref name="p"/>
+            </rng:oneOrMore>
+            <rng:oneOrMore>
+                <rng:ref name="ssrq.content.default"/>
+            </rng:oneOrMore>
+        </rng:choice>
     </content>
     <xi:include href="examples.xml" xpointer="ex-app-rdg-de"/>
     <xi:include href="examples.xml" xpointer="ex-app-rdg-en"/>

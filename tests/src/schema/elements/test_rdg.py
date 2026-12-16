@@ -17,6 +17,21 @@ from ..conftest import RNG_test_function
             True,
         ),
         (
+            "valid-rdg-with-paragraph",
+            "<rdg wit='id-ssrq-ad28656b-5c8d-459c-afb4-3e6ddf70810d'><p>foo <del>bar</del></p></rdg>",
+            True,
+        ),
+        (
+            "valid-rdg-with-multiple-paragraphs",
+            "<rdg wit='id-ssrq-ad28656b-5c8d-459c-afb4-3e6ddf70810d'><p>foo</p><p>bar</p></rdg>",
+            True,
+        ),
+        (
+            "invalid-rdg-with-paragraph-and-mixed-content",
+            "<rdg wit='id-ssrq-ad28656b-5c8d-459c-afb4-3e6ddf70810d'><p>foo</p> bar</rdg>",
+            False,
+        ),
+        (
             "invalid-rdg-without-attribute",
             "<rdg>foo</rdg>",
             False,
