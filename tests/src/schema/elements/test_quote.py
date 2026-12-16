@@ -29,6 +29,20 @@ from ..conftest import RNG_test_function, SimpleTEIWriter, add_tei_namespace
             True,
         ),
         (
+            "valid-quote-with-paragraph-and-app",
+            """<quote><p>1</p><app><lem><p>2</p></lem>
+            <rdg wit='id-ssrq-ad28656b-5c8d-459c-afb4-3e6ddf70810d'><p>3</p></rdg>
+            </app><p>4</p></quote>""",
+            True,
+        ),
+        (
+            "valid-quote-with-app-before-paragraph",
+            """<quote><app><lem><p>1</p></lem>
+            <rdg wit='id-ssrq-ad28656b-5c8d-459c-afb4-3e6ddf70810d'><p>2</p></rdg>
+            </app><p>3</p></quote>""",
+            True,
+        ),
+        (
             "ivalid-quote-with-paragraph",
             "<quote><p>1</p></quote>",
             False,

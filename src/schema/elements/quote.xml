@@ -26,9 +26,15 @@ xmlns:xi="http://www.w3.org/2001/XInclude">
                 </rng:oneOrMore>
             </rng:group>
             <rng:group>
-                <rng:ref name="p"/>
-                <rng:oneOrMore>
+                <rng:choice>
                     <rng:ref name="p"/>
+                    <rng:ref name="app"/>
+                </rng:choice>
+                <rng:oneOrMore>
+                    <rng:choice>
+                        <rng:ref name="p"/>
+                        <rng:ref name="app"/>
+                    </rng:choice>
                 </rng:oneOrMore>
             </rng:group>
             <rng:oneOrMore>
